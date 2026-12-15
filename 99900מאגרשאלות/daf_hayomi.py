@@ -203,7 +203,7 @@ def import_daf():
         repo_tree = load_repo_struct()
 
         daf_path = "מאגר השאלות\\שס"
-        for rab in rab_name:
+        for rab in (gc("rab_name") or []):
             for subject in repo_tree["children"]:
                 if subject["name"] == "שס":
                     for folder in subject["children"]:
@@ -217,10 +217,11 @@ def import_daf():
                                             pages_to_import.insert(0, masech_path + f'\\{page["name"]}')
     #today's daf
     mesekhta, daf = today_daf()
-    import_accepted = False
-    if ask_before_import:
-        if askUser(f"הדף היומי של היום הוא {mesekhta} {daf}. האם למדת אותו כבר? "):
-            import_accepted = True
+    if gc("ask_before_import"):
+        import_accepted = askUser(f"הדף היומי של היום הוא {mesekhta} {daf}. האם למדת אותו כבר? ")
+    else:
+        # Bug fix: without the question, today's daf used to be never imported.
+        import_accepted = True
     # progress = mw.progress
     # progress.start(label="מייבא שאלות דף היומי")
     allow_dupes = gc("daf_allow_dupes")
@@ -235,8 +236,12 @@ def import_daf():
             mesekhta = " ".join(single_daf.split(" ")[:-1])
             daf = single_daf.split(" ")[-1]
             add_file_path_to_import(mesekhta, daf)
+    # Bug fix: the import used to run only when there were also missed days,
+    # so on a regular day today's accepted daf was never imported.
+    if import_accepted or len(dapim):
         # importing
-        importFromFolder(pages_to_import, _col=mw.col, allow_dupes=allow_dupes, daf=True)
+        if pages_to_import:
+            importFromFolder(pages_to_import, _col=mw.col, allow_dupes=allow_dupes, daf=True)
         # update date
         if gc("import_to_each_profile"):
             wc("last_day_imported", today_with_offset(), mw.pm.name)

@@ -53,16 +53,16 @@ gui_hooks.profile_did_open.append(on_p_strt)
 
 
 def getOrCreateModels(col, model_to_add):
-    current_model = mw.col.conf["curModel"]  # לשמור על הרשומה האחרונה שהתווספה כברירת מחדל.
     # model = col.models.by_name(mdls[model_to_add]['model']) # משום מה לא קולט חלק מהרשומות ולכן בדיקה אם קיים נעשתה בצורה אחרת וכדלהלן
-    notetype_names = list(col._backend.get_notetype_names())
-    all_notetypes = []
-    for notetype in notetype_names:
-        all_notetypes.append(notetype.name)
-    # if not model:
-    if model_to_add not in all_notetypes:
-        model = addModel(col, model_to_add)
-    mw.col.conf["curModel"] = current_model  # לשמור על הרשומה האחרונה שהתווספה כברירת מחדל.
+    all_notetypes = {notetype.name for notetype in col._backend.get_notetype_names()}
+    if model_to_add in all_notetypes:
+        return  # nothing to add: no need to touch the config (saves a DB write per profile open)
+    # לשמור על הרשומה האחרונה שהתווספה כברירת מחדל.
+    # Bug fix: use the given collection (was mw.col, wrong when importing into the temp collection).
+    current_model = col.get_config("curModel", None)
+    addModel(col, model_to_add)
+    if current_model is not None:
+        col.set_config("curModel", current_model)
 
 
 def addModel(col, module):

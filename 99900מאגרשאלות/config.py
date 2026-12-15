@@ -28,6 +28,10 @@ def wc(key, val, second_key=None):
     conf = mw.addonManager.getConfig(__name__)
     if conf:
         if second_key is not None:
+            # The shipped config.json stores some of these keys as plain strings
+            # (e.g. "last_day_imported": "2023-00-00"); indexing them would crash.
+            if not isinstance(conf.get(key), dict):
+                conf[key] = {}
             conf[key][second_key] = val
         else:
             conf[key] = val

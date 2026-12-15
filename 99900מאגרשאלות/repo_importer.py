@@ -525,7 +525,7 @@ class MyTree(QDialog):
         else:
             short_col_name = "temp_for_repo_import"
             name = tmpdir() + "\\" + f"{short_col_name}"
-            colpath = name + "\collection.anki2"
+            colpath = name + "\\collection.anki2"
             if not os.path.exists(name):
                 os.mkdir(name)
             try:
