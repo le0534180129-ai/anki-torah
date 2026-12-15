@@ -1,0 +1,12 @@
+{
+  "all_notes": true,
+  "last_day_imported": "2023-00-00",
+  "daf_on": false,
+  "rab_name": false,
+  "ask_before_import": false,
+  "import_to_each_profile" : false,
+  "menu_scrollable": false,
+  "profiles" : [],
+  "repo_allow_dupes": false,
+  "daf_allow_dupes": true
+}

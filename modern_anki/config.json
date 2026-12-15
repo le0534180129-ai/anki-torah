@@ -1,0 +1,51 @@
+{
+    
+    "animation":false,
+    "small_row":false,
+    "alert_overdue":false,
+    "bright_theme":false,
+    "last_overdue_alert": "22.02.2022",
+    "change answer buttons":true,
+    "date_format": "eu",
+    "note_correction_factors": {
+        "Fr": 2,
+        "English": 2
+        },
+    "heatmap_position" : "default",
+    "theme" : "default",
+    "local":{
+        "Average" : "ממוצע:" , 
+        "cards/minute" : "כרטיסים לדקה",
+        "minute" : "דקה" ,
+        "minutes" : "דקות" ,
+        "more" : "more" ,
+        "New" : "New" ,
+        "Due" : "Due" ,
+        "Learn" : "Learn" ,
+        "Learning" : "Learning" ,
+        "Review" : "Review" ,
+        "Total" : "סך הכל",
+        "Cards" : "כרטיסים",
+        "Notes" : "רשומות",
+        "Done in" : "סיום בעוד",
+        "day":"יום",
+        "days":"ימים",
+        "Mature" : "בוגר",
+        "Young" : "צעיר",
+        "Unseen" : "לא נלמדו",
+        "Suspended": "מושהים"
+
+    }
+
+
+    
+   
+}
+
+
+
+
+
+
+
+

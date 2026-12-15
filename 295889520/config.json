@@ -1,0 +1,31 @@
+{
+    "actions": [
+        {
+            "name": "strikeThrough",
+            "tooltip": "קו אמצעי",
+            "hotkey": "alt+shift+5"
+        },
+        {
+            "name": "onBackground",
+            "tooltip": "צבע רקע לטקסט (ניתן לבחור צבע אחר מהצבע הראשי)",
+            "hotkey": "ctrl+shift+b",
+            "custom": true
+        },
+        {
+            "name": "onChangeBgCol",
+            "tooltip": "שנה צבע רקע לטקסט",
+            "hotkey": "ctrl+shift+n",
+            "label": "▼"
+        },
+        {
+            "name": "formatBlockPre",
+            "tooltip": "הכנס שורת קוד",
+            "hotkey": "ctrl+."
+        },
+        {
+            "name": "insertHorizontalRule",
+            "tooltip": "הוסף קו חוצץ",
+            "hotkey": "ctrl+shift+alt+_"
+        }
+    ]
+}

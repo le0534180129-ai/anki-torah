@@ -1,0 +1,7 @@
+__pycache__
+/*.ankiaddon
+/*.zip
+.idea
+/meta.json
+/manifest.json
+/user_files/window_state.json
