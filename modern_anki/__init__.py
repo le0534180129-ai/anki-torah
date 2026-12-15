@@ -1,5 +1,3 @@
-import gc
-
 from .deck_browser import updateRenderingMethods
 from .deck_overview import updateRenderingDeckOverview
 from .reviewer import renderReviewer
@@ -28,8 +26,6 @@ mw.addonManager.setWebExports(__name__,
 def on_webview_will_set_content(web_content: aqt.webview.WebContent, context: Optional[Any]):
     # add css and js to all contexts
     if isinstance(context, (aqt.deckbrowser.DeckBrowser, aqt.overview.Overview)):
-        gc.collect()
-
         web_content.css.append(base + "/user_files/assets/css/bootstrap.min.css")
         web_content.css.append(base + "/user_files/assets/css/anki_modern.css")
 
