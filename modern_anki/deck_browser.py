@@ -70,6 +70,9 @@ def update_decks_stats():
         start_of_anki_epoche_day=start_of_anki_epoche_day
     )
     db_decks_stats = mw.col.db.all(sql_query)
+    # Bug fix: start from scratch each render, otherwise a deck that became empty
+    # (no row returned by the GROUP BY) kept showing its old numbers.
+    all_decks_stats = {}
     for deck in db_decks_stats:
         stats = {}
         stats["overdue"] = deck[1] or 0
@@ -80,10 +83,6 @@ def update_decks_stats():
         stats["answered"] = deck[6] or 0
         stats["new"] = deck[7] or 0
         all_decks_stats[deck[0]] = stats
-
-    mw.ffff = {}
-    for key, items in all_decks_stats.items():
-        mw.ffff[mw.col.decks.get(key)["name"]] = items
 
 
 def renderStats(self, _old):
