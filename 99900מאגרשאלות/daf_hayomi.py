@@ -82,8 +82,7 @@ class settings_dialog(QDialog):
     def setup_ui(self):
         num = 0
         rab_names = []
-        settings = open(os.path.join(os.path.dirname(__file__), "repo_struct.json"), "r", encoding='ISO-8859-8')
-        conf = json.load(settings)["children"]
+        conf = load_repo_struct()["children"]
         for ch in conf:
             if ch["name"] == "שס":
                 for rb in ch["children"]:
@@ -201,8 +200,7 @@ def today_with_offset(dlt: timedelta=timedelta(0)):
 def import_daf():
     pages_to_import = []
     def add_file_path_to_import(mesekhta, daf):
-        repo_json_file = open(os.path.join(os.path.dirname(__file__), "repo_struct.json"), "r", encoding='ISO-8859-8')
-        repo_tree = json.load(repo_json_file)
+        repo_tree = load_repo_struct()
 
         daf_path = "מאגר השאלות\\שס"
         for rab in rab_name:

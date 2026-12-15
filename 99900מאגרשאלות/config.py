@@ -1,4 +1,19 @@
+import json
+import os
+
 from aqt import mw
+
+_repo_struct_cache = None
+
+
+def load_repo_struct():
+    """Return the parsed repo_struct.json, reading the file only once per session.
+    Callers must treat the result as read-only."""
+    global _repo_struct_cache
+    if _repo_struct_cache is None:
+        with open(os.path.join(os.path.dirname(__file__), "repo_struct.json"), "r", encoding='ISO-8859-8') as f:
+            _repo_struct_cache = json.load(f)
+    return _repo_struct_cache
 
 
 def gc(arg, fail=False):

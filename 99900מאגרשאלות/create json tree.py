@@ -222,8 +222,7 @@ def onSaveSettings():
     childes = j["children"]
     schildes = sorted(childes, key=lambda child: order_subjects(child.get('name')), reverse=False)
     j["children"] = schildes
-    json.dump(j, f, ensure_ascii=False,
-              indent=10)
+    json.dump(j, f, ensure_ascii=False, separators=(",", ":"))
     f.close()
 
 

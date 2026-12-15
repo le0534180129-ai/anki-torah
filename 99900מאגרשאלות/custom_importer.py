@@ -12,8 +12,15 @@ from aqt.qt import *
 from aqt.utils import showText
 from .prakim_and_simanim import get_perek_or_siman, SUBJECT_TYPES
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "vendor"))
-import py7zr
+def _py7zr():
+    """Import py7zr (and its heavy dependencies) only when the archive is actually used,
+    instead of on every Anki startup."""
+    vendor = os.path.join(os.path.dirname(__file__), "vendor")
+    if vendor not in sys.path:
+        sys.path.append(vendor)
+    import py7zr
+    return py7zr
+
 
 addon_path = os.path.dirname(os.path.realpath(__file__))
 path = addon_path + "\\מאגר השאלות"
@@ -30,7 +37,7 @@ def importFromFolder(files: list,
                      ):
     path_to_extract = tmpdir() + "\\" + f"temp_extracted_files"
     repo_media_dit_path = tmpdir() + "\\temp_extracted_repo_media_files"
-    with py7zr.SevenZipFile(f"{addon_path}\\מאגר השאלות.7z", 'r') as archive:
+    with _py7zr().SevenZipFile(f"{addon_path}\\מאגר השאלות.7z", 'r') as archive:
         selective_files = [f.replace("\\", "/") for f in files]
         archive.extract(path=path_to_extract, targets=selective_files)
     log = ""
@@ -133,7 +140,7 @@ def importFromFolder(files: list,
         f_path = "מאגר השאלות/media/" + f.name
         if f_path not in files_path_in_zip:
             files_path_in_zip.append(f_path)
-    with py7zr.SevenZipFile(f"{addon_path}\\מאגר השאלות.7z", 'r') as archive:
+    with _py7zr().SevenZipFile(f"{addon_path}\\מאגר השאלות.7z", 'r') as archive:
         # showText(str(files_path_in_zip))
         archive.extract(path=repo_media_dit_path, targets=files_path_in_zip)
     for mis_f in missing_files:

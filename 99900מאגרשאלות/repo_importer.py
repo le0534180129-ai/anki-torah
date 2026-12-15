@@ -405,8 +405,7 @@ class MyTree(QDialog):
                 root_menu.appendRow(item)
 
     def onLoadSettings(self):
-        settings = open(os.path.join(os.path.dirname(__file__), "repo_struct.json"), "r", encoding='ISO-8859-8')
-        conf = json.load(settings)
+        conf = load_repo_struct()
         self.create_tree(conf["children"], root_menu=self.model)
         if self.separte_by_prakim_button.isChecked():
             self.separte_by_prakim_(first_run = True)
