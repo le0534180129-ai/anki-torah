@@ -1,0 +1,377 @@
+/* =====================================================================
+   Fluent Study — theme layer for Anki (Hebrew distribution)
+   Structure: Word 365 / Fluent. Palette: deep teal + functional pastels.
+   70% clean surfaces · 20% pastels · 10% glass (floating chrome only).
+   Every colour is a token; dark mode swaps the tokens only.
+   Selectors are prefixed with "html body" where older add-ons use
+   !important rules inside <body>, so this layer wins without hacks.
+   ===================================================================== */
+
+:root {
+  --fs-brand: #1B5E63;
+  --fs-brand-hover: #164D51;
+  --fs-on-brand: #FFFFFF;
+  --fs-surface: #FAFBFC;
+  --fs-card: #FFFFFF;
+  --fs-glass: rgba(255, 255, 255, 0.72);
+  --fs-glass-strong: rgba(255, 255, 255, 0.88);
+  --fs-glass-edge: rgba(255, 255, 255, 0.6);
+  --fs-line: #E2E8F0;
+  --fs-line-strong: #CBD5E1;
+  --fs-text: #1E242B;
+  --fs-text-2: #5C6773;
+  --fs-hover: rgba(27, 94, 99, 0.06);
+  --fs-selected: rgba(27, 94, 99, 0.10);
+  --fs-shadow: 0 4px 20px rgba(27, 94, 99, 0.06);
+  --fs-shadow-float: 0 8px 28px rgba(27, 94, 99, 0.10), 0 1px 3px rgba(27, 94, 99, 0.06);
+  /* pastels: background + ink that reads on it */
+  --fs-mint: #DCEFE8;      --fs-mint-ink: #1F5A45;
+  --fs-peach: #FBE8DC;     --fs-peach-ink: #7A3E1D;
+  --fs-lavender: #E9E6F5;  --fs-lavender-ink: #463C7A;
+  --fs-rose: #F8E1E1;      --fs-rose-ink: #8A2C2C;
+  /* mid tones for charts and legend dots (Anki's own state colours) */
+  --state-new: #6F63C2;
+  --state-learn: #C7713F;
+  --state-review: #2E8A6B;
+  --fs-chart-overdue: #C24A4A;
+  --fs-font: "Heebo", "IBM Plex Sans Hebrew", "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
+  --fs-radius-card: 12px;
+  --fs-radius-ctl: 8px;
+}
+
+:root.night-mode, :root[class*=night-mode] {
+  --fs-brand: #4FB3B9;
+  --fs-brand-hover: #6CC4C9;
+  --fs-on-brand: #0E2426;
+  --fs-surface: #15191D;
+  --fs-card: #1D2329;
+  --fs-glass: rgba(29, 35, 41, 0.72);
+  --fs-glass-strong: rgba(29, 35, 41, 0.9);
+  --fs-glass-edge: rgba(255, 255, 255, 0.08);
+  --fs-line: #2C343C;
+  --fs-line-strong: #3A444E;
+  --fs-text: #E6EAEE;
+  --fs-text-2: #9AA5B1;
+  --fs-hover: rgba(79, 179, 185, 0.08);
+  --fs-selected: rgba(79, 179, 185, 0.14);
+  --fs-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --fs-shadow-float: 0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --fs-mint: #1F3B35;      --fs-mint-ink: #A8DCC9;
+  --fs-peach: #3D2C22;     --fs-peach-ink: #F2C4A6;
+  --fs-lavender: #2D2A40;  --fs-lavender-ink: #C9C1EE;
+  --fs-rose: #3E2426;      --fs-rose-ink: #F1B5B5;
+  --state-new: #B3A9EE;
+  --state-learn: #F2B58F;
+  --state-review: #8FD6BC;
+  --fs-chart-overdue: #EE9A9A;
+}
+
+/* ---------- Base: every webview ---------- */
+html body {
+  font-family: var(--fs-font) !important;
+  color: var(--fs-text);
+  background-color: var(--fs-surface) !important;
+  --canvas: var(--fs-surface);
+  /* Bootstrap tokens used by modern_anki, mapped onto ours */
+  --bs-body-bg: var(--fs-surface);
+  --bs-body-color: var(--fs-text);
+  --bs-body-font-family: var(--fs-font);
+  --bs-tertiary-bg: var(--fs-card);
+  --bs-border-color: var(--fs-line);
+  --bs-progress-bg: var(--fs-line);
+  --bs-progress-border-radius: 999px;
+}
+html body button, html body input { font-family: var(--fs-font) !important; }
+html body a { color: var(--fs-brand); }
+html body ::selection { background: var(--fs-mint); color: var(--fs-mint-ink); }
+
+/* Focus: thin teal ring, no glow */
+html body button:focus-visible, html body input:focus-visible, html body .form-control:focus {
+  outline: 2px solid var(--fs-brand) !important;
+  outline-offset: 1px;
+  box-shadow: none !important;
+}
+
+/* ---------- Glass: sticky header (the 10%) ---------- */
+html body #navbar.anki-navbar {
+  background: var(--fs-glass) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--fs-line);
+  box-shadow: inset 0 1px 0 var(--fs-glass-edge), var(--fs-shadow);
+  padding: 4px 12px !important;
+  top: 0 !important;
+}
+html body #navbar .navbar-nav { gap: 2px; align-items: center; }
+/* the "|" separators: Fluent separates with space, not pipes */
+html body #navbar .navbar-nav > li.d-lg-block { display: none !important; }
+html body #navbar .nav-link {
+  color: var(--fs-text-2) !important;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 6px 12px !important;
+  border-radius: var(--fs-radius-ctl);
+  border-bottom: 3px solid transparent;
+  transition: background-color .12s ease, color .12s ease;
+}
+html body #navbar .nav-link:hover { background: var(--fs-hover); color: var(--fs-text) !important; }
+html body #navbar .nav-link svg { fill: currentColor; opacity: .85; }
+html body #searchcards, html body #searchdecks {
+  background: var(--fs-card) !important;
+  border: 1px solid var(--fs-line) !important;
+  border-radius: var(--fs-radius-ctl) !important;
+  color: var(--fs-text) !important;
+  font-size: 13px;
+}
+html body #searchcards::placeholder, html body #searchdecks::placeholder { color: var(--fs-text-2); }
+
+/* Tooltips: floating, so they get the glass treatment */
+html body .tooltip_bar .tooltiptext {
+  background: var(--fs-glass-strong) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  color: var(--fs-text) !important;
+  border: 1px solid var(--fs-line);
+  border-radius: var(--fs-radius-ctl) !important;
+  box-shadow: var(--fs-shadow-float);
+  font-size: 12px !important;
+  padding: 6px 8px !important;
+}
+html body .tooltip_bar .tooltiptext::after { display: none; }
+
+/* ---------- Cards and panels (the 70%: clean, sharp, quiet) ---------- */
+html body .stats_row,
+html body .overview-stats-container,
+html body .overview-stats-container.night-mode,
+html body .overview-stats-container.bg-light {
+  background: var(--fs-card) !important;
+  color: var(--fs-text) !important;
+  border: 1px solid var(--fs-line) !important;
+  border-radius: var(--fs-radius-card) !important;
+  box-shadow: var(--fs-shadow);
+}
+html body .overview-stats-container td { color: var(--fs-text) !important; }
+html body .bg-light { background-color: var(--fs-card) !important; }
+
+/* Headings: clear hierarchy instead of huge thin display text */
+html body h1 { font-weight: 700; font-size: 28px; color: var(--fs-text); letter-spacing: 0; }
+html body .display-6, html body .display-5, html body .display-4 {
+  font-weight: 600 !important;
+  font-size: 22px !important;
+  color: var(--fs-text);
+}
+
+/* ---------- Deck browser ---------- */
+html body .accordion-item {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--fs-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 4px !important;
+}
+html body .accordion-item button {
+  background: transparent;
+  border: 1px solid var(--fs-line);
+  border-radius: var(--fs-radius-ctl);
+  color: var(--fs-text);
+  font-weight: 500;
+}
+html body .accordion-item button:hover { background: var(--fs-hover); }
+
+/* deck rows: flat bordered rows, not boxes; selection = 3px teal edge */
+html body .deck > .row.accordion-button {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--fs-line) !important;
+  border-radius: 0 !important;
+  border-inline-start: 3px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--fs-text) !important;
+  padding: 8px 6px !important;
+  margin: 0 !important;
+  transition: background-color .12s ease;
+}
+html body .deck > .row.accordion-button:hover { background: var(--fs-hover) !important; }
+html body .deck > .row.accordion-button:focus,
+html body .deck > .row.accordion-button.current {
+  background: var(--fs-selected) !important;
+  border-inline-start-color: var(--fs-brand) !important;
+}
+html body .deck .deck { padding-inline-start: 14px; }
+html body .deck_img { border-radius: 4px !important; }
+html body .deck svg { fill: var(--fs-text-2); }
+
+/* counts → pastel pills (the 20%) */
+html body .count {
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 1px 8px !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  background: var(--fs-line);
+  color: var(--fs-text-2) !important;
+}
+html body .totaldeck-count { background: var(--fs-line) !important; color: var(--fs-text-2) !important; }
+html body .tommorow-count { background: var(--fs-peach) !important; color: var(--fs-peach-ink) !important; }
+html body .suspended-count { background: var(--fs-lavender) !important; color: var(--fs-lavender-ink) !important; }
+
+/* progress bars: thin track, pastel segments, readable ink */
+html body .progress {
+  background: var(--fs-line) !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+}
+html body .progress-bar { color: var(--fs-text) !important; }
+html body .progress-bar.bg-new     { background-color: var(--fs-lavender) !important; color: var(--fs-lavender-ink) !important; }
+html body .progress-bar.bg-learn   { background-color: var(--fs-peach) !important;    color: var(--fs-peach-ink) !important; }
+html body .progress-bar.bg-review,
+html body .progress-bar.bg-success { background-color: var(--fs-mint) !important;     color: var(--fs-mint-ink) !important; }
+html body .progress-bar.bg-today   { background-color: var(--fs-mint) !important;     color: var(--fs-mint-ink) !important; }
+html body .progress-bar.bg-warning { background-color: var(--fs-rose) !important;     color: var(--fs-rose-ink) !important; }
+html body .progress-bar.bg-primary { background-color: var(--fs-brand) !important;    color: var(--fs-on-brand) !important; }
+html body .progress-bar.bg-secondary { background-color: var(--fs-line-strong) !important; }
+
+/* legend dots: same mid tones as the charts */
+html body .dots.bg-primary   { background-color: var(--fs-brand) !important; }
+html body .dots.bg-today     { background-color: var(--state-review) !important; }
+html body .dots.bg-warning   { background-color: var(--fs-chart-overdue) !important; }
+html body .dots.bg-secondary { background-color: var(--fs-line-strong) !important; }
+
+/* ---------- Overview ---------- */
+html body .breadcrumb { font-size: 13px; }
+html body .breadcrumb a { color: var(--fs-brand) !important; text-decoration: none; }
+html body .breadcrumb a:hover { text-decoration: underline; }
+html body .breadcrumb-item.active a { color: var(--fs-text-2) !important; }
+html body .breadcrumb-item + .breadcrumb-item::before { color: var(--fs-line-strong) !important; }
+
+/* buttons: one primary (study), the rest secondary.
+   Scoped to the overview's .text-center block: the reviewer bottom bar also uses <center>. */
+html body .text-center button {
+  background: var(--fs-card) !important;
+  color: var(--fs-text) !important;
+  border: 1px solid var(--fs-line) !important;
+  border-radius: var(--fs-radius-ctl) !important;
+  box-shadow: none !important;
+  font-weight: 500;
+  padding: 7px 16px !important;
+  margin: 4px !important;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+html body .text-center button:hover {
+  background: var(--fs-hover) !important;
+  border-color: var(--fs-line-strong) !important;
+}
+html body button#study {
+  background: var(--fs-brand) !important;
+  color: var(--fs-on-brand) !important;
+  border-color: var(--fs-brand) !important;
+  padding: 9px 28px !important;
+  font-size: 15px;
+}
+html body button#study:hover { background: var(--fs-brand-hover) !important; }
+html body button#study:focus-visible, html body button#study:focus { outline: 3px solid var(--fs-mint) !important; outline-offset: 2px; }
+
+html body .new-count    { color: var(--fs-lavender-ink) !important; }
+html body .learn-count  { color: var(--fs-peach-ink) !important; }
+html body .review-count { color: var(--fs-mint-ink) !important; }
+
+/* ---------- Reviewer: the study surface stays clean ---------- */
+/* Anki gives the reviewer <body> the class "card"; the Bootstrap that modern_anki injects
+   then draws it as a Bootstrap card (border, radius, fixed height). Undo that. */
+html body.card {
+  background-color: var(--fs-surface) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-height: 100vh;
+}
+html body #qa {
+  max-width: 880px;
+  margin: 24px auto !important;
+  background: var(--fs-card);
+  border: 1px solid var(--fs-line);
+  border-radius: var(--fs-radius-card);
+  box-shadow: var(--fs-shadow);
+  padding: 28px 32px !important;
+  line-height: 1.7;
+  color: var(--fs-text);
+}
+html body #qa hr, html body #qa hr#answer {
+  border: none;
+  border-top: 1px solid var(--fs-line);
+  opacity: 1;
+  margin: 18px 0;
+}
+
+/* ---------- Reviewer bottom bar ----------
+   It is a separate webview with nothing behind it, so a blur would show nothing and
+   backdrop-filter would also clip the floating icon row: tinted glass colour only. */
+html body #outer {
+  background: var(--fs-glass);
+  border-top: 1px solid var(--fs-line);
+}
+html body #outer button {
+  background: var(--fs-card) !important;
+  color: var(--fs-text) !important;
+  border: 1px solid var(--fs-line) !important;
+  border-radius: var(--fs-radius-ctl) !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  line-height: 1.3;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+html body #outer button:hover { background: var(--fs-hover) !important; border-color: var(--fs-line-strong) !important; }
+html body #outer .nobold { color: var(--fs-text-2) !important; font-weight: 400 !important; font-size: 12px !important; }
+html body #outer .hebdate { color: var(--fs-text-2) !important; font-weight: 400 !important; opacity: .8; }
+
+/* answer buttons: pastel by meaning, "Good" is the one primary action */
+html body #outer #middle button { font-size: 15px !important; min-width: 96px; }
+html body #outer #middle button[data-ease="1"] { background: var(--fs-rose) !important;     color: var(--fs-rose-ink) !important;     border-color: transparent !important; }
+html body #outer #middle button[data-ease="2"] { background: var(--fs-peach) !important;    color: var(--fs-peach-ink) !important;    border-color: transparent !important; }
+html body #outer #middle button[data-ease="3"] { background: var(--fs-brand) !important;    color: var(--fs-on-brand) !important;     border-color: var(--fs-brand) !important; }
+html body #outer #middle button[data-ease="4"] { background: var(--fs-mint) !important;     color: var(--fs-mint-ink) !important;     border-color: transparent !important; }
+html body #outer #middle button:hover { filter: brightness(0.97); }
+
+/* "Show answer": the single primary action of the question side */
+html body #outer button#ansbut {
+  background: var(--fs-brand) !important;
+  color: var(--fs-on-brand) !important;
+  border-color: var(--fs-brand) !important;
+  font-size: 15px !important;
+}
+html body #outer button#ansbut:hover { background: var(--fs-brand-hover) !important; }
+
+/* remaining-count pills above "Show answer" */
+html body #outer .new-count,
+html body #outer .learn-count,
+html body #outer .review-count {
+  border-radius: 999px !important;
+  padding: 2px 10px !important;
+  font-weight: 500;
+}
+html body #outer .new-count    { background: var(--fs-lavender) !important; color: var(--fs-lavender-ink) !important; }
+html body #outer .learn-count  { background: var(--fs-peach) !important;    color: var(--fs-peach-ink) !important; }
+html body #outer .review-count { background: var(--fs-mint) !important;     color: var(--fs-mint-ink) !important; }
+html body #outer .new-count, html body #outer .learn-count, html body #outer .review-count,
+html body #outer .new-count *, html body #outer .learn-count *, html body #outer .review-count * { text-decoration: none !important; }
+
+/* small icon buttons (mark, reschedule, bury, undo, replay) */
+html body #outer .buttonbar1 {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+}
+html body #outer .buttonbar1:hover { background: var(--fs-hover) !important; border-color: var(--fs-line) !important; }
+html body #outer .buttonbar1 svg { fill: var(--fs-text-2) !important; }
+
+/* ---------- Plain Anki screens (toolbar, bottom bars) ---------- */
+html body .toolbar .hitem {
+  color: var(--fs-text-2);
+  font-weight: 500;
+  border-radius: var(--fs-radius-ctl);
+  padding: 4px 10px;
+}
+html body .toolbar .hitem:hover { background: var(--fs-hover); color: var(--fs-text); }

@@ -162,7 +162,7 @@ check3DFunction();
         
 var currentElement = document.querySelectorAll('.overview-stats-container');
 currentElement.forEach(element => {{
-if ({1 if theme_manager.night_mode else 0}) {{
+if (document.documentElement.classList.contains("night-mode")) {{  // Bug fix: was frozen at Anki startup (module-level f-string)
     element.classList.add("night-mode");
 }} 
 }});
