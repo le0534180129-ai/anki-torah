@@ -112,10 +112,10 @@ def desc(self, deck, _old):
 #         return _old(self, evt)
 
 #Handing keybinds Anki2.1
-def shortcutKeys(self, _old):
-    ret=_old(self)
-    ret.append((conf.get("hotkey","_"), lambda: sd.defer()))
-    return ret
+# Uses the official hook instead of monkeypatching the private Reviewer._shortcutKeys.
+def add_review_shortcut(state, shortcuts):
+    if state == "review":
+        shortcuts.append((conf.get("hotkey","_"), lambda: sd.defer()))
 
 #Add button on bottom bar
 def initWeb(self):
@@ -194,4 +194,5 @@ anki.scheduler.base.SchedulerBase.rebuild_filtered_deck = wrap(anki.scheduler.ba
 # except:
 #     # 2.0 and ccbc
 # Reviewer._shortcutKeys = wrap(Reviewer._shortcutKeys, keyHandler, 'around')
-Reviewer._shortcutKeys = wrap(Reviewer._shortcutKeys, shortcutKeys, 'around')
+from aqt import gui_hooks
+gui_hooks.state_shortcuts_will_change.append(add_review_shortcut)

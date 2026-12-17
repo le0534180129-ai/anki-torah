@@ -52,12 +52,11 @@ def showContextMenu(r, m):
 
 addHook("Reviewer.contextMenuEvent", showContextMenu)
 
-def shortcutKeys(self, _old):
-    ret = _old(self)
-    ret.append((QKeySequence(gc('shortcut')), lambda: self._showQuestion()))
-
-    return ret
+# Uses the official hook instead of monkeypatching the private Reviewer._shortcutKeys.
+def add_review_shortcut(state, shortcuts):
+    if state == "review":
+        shortcuts.append((QKeySequence(gc('shortcut')), lambda: mw.reviewer._showQuestion()))
 
 
 unicode = str
-Reviewer._shortcutKeys = wrap(Reviewer._shortcutKeys, shortcutKeys, 'around') 
+gui_hooks.state_shortcuts_will_change.append(add_review_shortcut)

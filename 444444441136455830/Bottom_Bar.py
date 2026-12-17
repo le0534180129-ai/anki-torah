@@ -31,8 +31,11 @@ undo_label = config['Button Label_ Undo']
 
 
 #// adding shortcuts to _shortcutKeys function in anki
-def _shortcutKeys_wrap(self, _old):
-    original = _old(self)
+# Uses the official hook instead of monkeypatching the private Reviewer._shortcutKeys.
+def add_review_shortcuts(state, original):
+    if state != "review":
+        return
+    self = mw.reviewer
     sched_ver = mw.col.sched.version
     if sched_ver > 2 or skipMethod == 1:
         original.append((skip_shortcut, lambda: burySkipped()))
@@ -43,7 +46,6 @@ def _shortcutKeys_wrap(self, _old):
     (info_shortcut, lambda: Card_Info._cs.toggle()),
     (undo_shortcut, lambda: mw.onUndo())
     ])
-    return original
 
 
 def inBrowser():
@@ -284,7 +286,8 @@ time = {self.card.time_taken() // 1000};
 </script>
 """
 #// replacing/wrapping functions
-Reviewer._shortcutKeys = wrap(Reviewer._shortcutKeys, _shortcutKeys_wrap, 'around')
+from aqt import gui_hooks
+gui_hooks.state_shortcuts_will_change.append(add_review_shortcuts)
 Reviewer._update_mark_icon = wrap(Reviewer._update_mark_icon, _update_mark_icon, 'after')
 Reviewer._bottomHTML = _bottomHTML
 
