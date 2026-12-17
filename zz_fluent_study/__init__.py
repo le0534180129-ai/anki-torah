@@ -11,13 +11,19 @@ from aqt import gui_hooks, mw
 
 _addon = mw.addonManager.addonFromModule(__name__)
 mw.addonManager.setWebExports(__name__, r"web/.*\.(css|woff2?)")
-_CSS = f"/_addons/{_addon}/web/fluent_study.css"
+_WEB = f"/_addons/{_addon}/web"
 _registered = False
 
 
 def _inject(web_content, context) -> None:
-    if (mw.addonManager.getConfig(__name__) or {}).get("enabled", True):
-        web_content.css.append(_CSS)
+    conf = mw.addonManager.getConfig(__name__) or {}
+    if not conf.get("enabled", True):
+        return
+    # Bundled fonts (Heebo for the interface, Noto Sans Hebrew for study text): no internet needed.
+    web_content.css.append(f"{_WEB}/fonts.css")
+    web_content.css.append(f"{_WEB}/fluent_study.css")
+    if conf.get("study_font", True):
+        web_content.css.append(f"{_WEB}/study_font.css")
 
 
 def _register(*_args) -> None:

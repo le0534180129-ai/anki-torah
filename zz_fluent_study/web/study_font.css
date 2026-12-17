@@ -1,0 +1,7 @@
+/* Study text (card question/answer) in Noto Sans Hebrew: full niqqud and cantillation
+   support, calm for long reading. Applied to the card container only: elements inside a
+   card that set their own font (for example a Rashi-script span) keep it.
+   Turn off with "study_font": false in the add-on config. */
+html body #qa {
+  font-family: "Noto Sans Hebrew", "Heebo", "Segoe UI", Arial, sans-serif !important;
+}
