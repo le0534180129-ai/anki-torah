@@ -653,8 +653,9 @@ def create_temp_filtered_deck(_filter_string):
         mw.col.sched.rebuild_filtered_deck(f_deck_id)
         try:
             mw.moveToState("review")
-        except Exception as e:
-            print(f"modern anki error! - {e}")
+        except Exception:
+            from .errlog import log_error
+            log_error("moving to review after creating the temporary filtered deck")
     else:
         if _filter_string == "prop:due=0":
             showInfo("סיימת את החזרה על הכרטיסים המתוזמנים להיום.")
@@ -702,7 +703,7 @@ def remove_temp_filtered_deck_in_main(state, _oldstate):
             mw.col.decks.remove([old_f_deck])
         try:  # hide reviewer edit bar
             mw.reviewer.more_toolbar.hide()
-        except:
+        except AttributeError:  # the toolbar exists only if the "Edit Field During Review" add-on created it
             pass
 
 

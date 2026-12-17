@@ -11,6 +11,7 @@ from aqt.progress import ProgressManager
 from aqt.qt import *
 from aqt.utils import showText
 from .prakim_and_simanim import get_perek_or_siman, SUBJECT_TYPES
+from .errlog import log_error
 
 def _py7zr():
     """Import py7zr (and its heavy dependencies) only when the archive is actually used,
@@ -123,8 +124,8 @@ def _import_work(files, _col, daf, allow_dupes, matchscope, separte_by_prakim):
                 for container in ids_containers:
                     for _id in container:
                         ids_log.append(_id.id.nid)
-            except:
-                ...
+            except Exception:
+                log_error(f"reading import log of {file_path}")
             if _col == mw.col:
                 # str_log =str(file_log.log.missing_notetype)
                 # log += str(str_log)#[:str_log.find("dupe_resolution")]
@@ -167,7 +168,7 @@ def _import_work(files, _col, daf, allow_dupes, matchscope, separte_by_prakim):
         try:
             _col.media.add_file(repo_media_dit_path + "\\מאגר השאלות\\media\\" + mis_f.name)
         except Exception:
-            print(f"file {mis_f.name} not found")
+            log_error(f"media file {mis_f.name} not found in the repo archive")
     return log, found_notes
 
 

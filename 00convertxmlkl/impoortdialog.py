@@ -68,18 +68,18 @@ class Dlg_import_xaml(QDialog):
             try:
                 defdeckconf = a[-2]
                 defmodelconf = a[-1]
-            except:
+            except (IndexError, KeyError, TypeError):
                 CONFIG = mw.addonManager.getConfig(__name__)
                 defdeckconf = CONFIG["defdeck"]
                 defmodelconf = CONFIG["defmodel"]
-        except:
+        except (IndexError, KeyError, TypeError):
             defdeckconf = 'בחר חפיסה'
 
 
         self._deck_chooser.lineEdit().setText(defdeckconf)
         try:
             self._model_chooser.lineEdit().setText(defmodelconf)
-        except:
+        except (AttributeError, NameError, TypeError):  # no editable chooser / no default model
             pass
 
 
@@ -251,14 +251,14 @@ def open_window_from_menu():
     if b[0] == 0:
         try:
             a[0] = CONFIG["defdeck"]
-        except:
+        except (IndexError, KeyError, TypeError):
             pass
     else:
         a[0] = b[0]
     if b[1] == 0:
         try:
             a[1] = CONFIG["defmodel"]
-        except:
+        except (IndexError, KeyError, TypeError):
             pass
     else:
         a[1] = b[1]

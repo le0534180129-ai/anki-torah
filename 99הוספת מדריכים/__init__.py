@@ -174,7 +174,7 @@ def ad_on_first_run():
     config = mw.addonManager.getConfig(__name__)
     try:
         firstrun = config["firstrun"]
-    except:
+    except (KeyError, TypeError):
         firstrun = True
     if firstrun:
         showText(donate_info_html + """<br><br><div style="text-align: center;"><span style="font-size: 12pt;">ניתן לגשת להודעה זו בכל עת דרך תפריט "עזרה"</span></div>""",

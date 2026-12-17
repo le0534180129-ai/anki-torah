@@ -22,7 +22,7 @@ def menu_style(m):
             m.windowFlags() | QtCore.Qt.WindowType.NoDropShadowWindowHint
         )
         m.setAttribute(QtCore.Qt.WidgetAttribute.WA_TranslucentBackground)
-    except:
+    except (AttributeError, RuntimeError):  # menu missing or already deleted
         pass
 
 

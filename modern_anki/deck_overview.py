@@ -252,7 +252,9 @@ def _renderPagemmmm(self: aqt.overview.Overview, _old) -> None:
     # showText(self._table(), copyBtn=True)
     try:
         table = self._table().replace("width=400", "")
-    except:
+    except Exception:
+        from .errlog import log_error
+        log_error("rendering the deck overview table")
         mw.moveToState("deckBrowser")
         return
     if self.mw.col.sched._is_finished():

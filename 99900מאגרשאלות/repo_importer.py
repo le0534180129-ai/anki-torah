@@ -531,7 +531,10 @@ class MyTree(QDialog):
             try:
                 mw.temp_col = Collection(colpath)
             except Exception as e:
+                from .errlog import log_error
+                log_error("opening the temporary collection")
                 showText(str(e.args))
+                return  # Bug fix: used to continue and crash on the missing mw.temp_col
             # mw.temp_col.remove_notes(mw.temp_col.find_notes(""))
             mw.temp_col.decks.remove(d["id"] for d in mw.temp_col.decks.all())
             for n in repo_notetypes_names: #add notetypes if missing

@@ -20,7 +20,7 @@ def gc(arg, fail=False):
     conf = mw.addonManager.getConfig(__name__)
     try:
         return conf[arg]
-    except Exception as e:
+    except (KeyError, TypeError):  # missing key, or no config at all
         return fail
 
 

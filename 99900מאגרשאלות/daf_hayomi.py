@@ -255,7 +255,7 @@ def get_dapim_from_last_import_date():
             date_to_add = datetime.strptime(gc("last_day_imported")[mw.pm.name], '%Y-%m-%d').date()
         else:
             date_to_add = datetime.strptime(gc("last_day_imported")["non_profile"], '%Y-%m-%d').date()
-    except:
+    except (KeyError, TypeError, ValueError):  # never imported yet / old string format
         return []
     while date_to_add < datetime.today().date() - timedelta(days=1): # fix comperashion
         date_to_add = date_to_add + timedelta(days=1)
@@ -279,7 +279,7 @@ def each_profile_init():
     if mw.pm.name in gc("profiles"):
         try:
             last_day_imported = str(gc("last_day_imported")[mw.pm.name])
-        except:
+        except (KeyError, TypeError):
             last_day_imported = 0
         daf_hayomi_init()
 
@@ -289,7 +289,7 @@ def non_profile_init():
     try:
         last_day_imported = str(gc("last_day_imported")["non_profile"])
         # last_day_imported = str(gc("last_day_imported")[mw.pm.name])
-    except:
+    except (KeyError, TypeError):
         last_day_imported = 0
     daf_hayomi_init()
 
@@ -305,12 +305,12 @@ def init_daf():
         if gc("import_to_each_profile"):
             profile_did_open.append(each_profile_init)
             try:profile_did_open.remove(non_profile_init)
-            except:...
+            except ValueError:...  # was not registered
         else:
             profile_did_open.append(non_profile_init)
             # main_window_did_init.append(non_profile_init)
             try: profile_did_open.remove(each_profile_init)
-            except:...
+            except ValueError:...  # was not registered
     else:
         profile_did_open.append(non_profile_init)
 
