@@ -539,7 +539,8 @@ class MyTree(QDialog):
             if len(self.pages_to_import) > 0:
                 importFromFolder(self.pages_to_import, mw.temp_col, col_path=colpath, allow_dupes=allow_dupes, daf=daf, matchscope=matchscope, separte_by_prakim=separte_by_prakim)
         self.pages_to_import = []
-        mw.progress.finish()
+        # The import now runs in the background with its own progress bar (see importFromFolder),
+        # so the old mw.progress.finish() here would close that bar too early.
         return super().accept()
 
 

@@ -26,6 +26,11 @@ addon_path = os.path.dirname(os.path.realpath(__file__))
 path = addon_path + "\\מאגר השאלות"
 
 
+def _report_progress(label: str, value: int = 0, max_value: int = 0) -> None:
+    """Safe to call from the background thread."""
+    mw.taskman.run_on_main(lambda: mw.progress.update(label=label, value=value, max=max_value))
+
+
 def importFromFolder(files: list,
                      _col: Collection = None,
                      col_path: str = "",
@@ -35,6 +40,21 @@ def importFromFolder(files: list,
                      progress: ProgressManager = None,
                      separte_by_prakim: bool = False
                      ):
+    """Import repo files in a background thread (the UI no longer freezes), with a progress
+    bar, and refresh the main window once at the end instead of after every file."""
+    from aqt.operations import QueryOp
+
+    def op(_unused_col):
+        return _import_work(files, _col, daf, allow_dupes, matchscope, separte_by_prakim)
+
+    def on_success(result):
+        log, found_notes = result
+        _show_result(_col, col_path, allow_dupes, log, found_notes)
+
+    QueryOp(parent=mw, op=op, success=on_success).with_progress("מחלץ קבצים ממאגר השאלות...").run_in_background()
+
+
+def _import_work(files, _col, daf, allow_dupes, matchscope, separte_by_prakim):
     path_to_extract = tmpdir() + "\\" + f"temp_extracted_files"
     repo_media_dit_path = tmpdir() + "\\temp_extracted_repo_media_files"
     with _py7zr().SevenZipFile(f"{addon_path}\\מאגר השאלות.7z", 'r') as archive:
@@ -50,9 +70,8 @@ def importFromFolder(files: list,
     # empty_first_field = 0
     found_notes = 0
     ids_log = []
-    # if progress:
-    #     progress.update(label="מייבא מקבצי המאגר")
-    for file_path in files:
+    for file_num, file_path in enumerate(files):
+        _report_progress(f"מייבא קובץ {file_num + 1} מתוך {len(files)}", file_num, len(files))
         if file_path.lower().endswith(".txt"):
             file_name = file_path.split("\\")[-1]
             sub_deck_name: str = file_path.split("\\")[-3]
@@ -140,17 +159,22 @@ def importFromFolder(files: list,
         f_path = "מאגר השאלות/media/" + f.name
         if f_path not in files_path_in_zip:
             files_path_in_zip.append(f_path)
-    with _py7zr().SevenZipFile(f"{addon_path}\\מאגר השאלות.7z", 'r') as archive:
-        # showText(str(files_path_in_zip))
-        archive.extract(path=repo_media_dit_path, targets=files_path_in_zip)
+    if files_path_in_zip:  # opening the solid archive again is slow; skip it when no media is missing
+        _report_progress("מחלץ קבצי מדיה...")
+        with _py7zr().SevenZipFile(f"{addon_path}\\מאגר השאלות.7z", 'r') as archive:
+            archive.extract(path=repo_media_dit_path, targets=files_path_in_zip)
     for mis_f in missing_files:
         try:
             _col.media.add_file(repo_media_dit_path + "\\מאגר השאלות\\media\\" + mis_f.name)
-        except:
+        except Exception:
             print(f"file {mis_f.name} not found")
-    if progress:
-        progress.finish()
+    return log, found_notes
+
+
+def _show_result(_col, col_path, allow_dupes, log, found_notes):
+    """Runs on the main thread after the background import finished."""
     if _col == mw.col:
+        mw.reset()  # once, instead of after every imported file
         dupe_resolution = f"במקרה של כרטיס קיים: {'שכפל' if allow_dupes == 2 else 'אל תייבא'}\n"
         # new = f"נוספו :{new}\n" if new != 0 else ""
         # updated = f"התעדכנו :{updated}\n" if updated != 0 else ""
@@ -195,11 +219,10 @@ def import_csv_to_col(path, _col, did, allow_dupes, matchscope):
     metadata.tags_column = metadata.tags_column + 1
     metadata.global_tags.append("מאגר")
     request = ImportCsvRequest(path=path, metadata=metadata)
-    log = _col.import_csv(request)
-
-    if _col == mw.col:
-        mw.reset()
-        return log
+    # Bug fix: the log used to be returned only for the main collection, so with the
+    # temporary collection ("choose which questions") the media of the notes was never added.
+    # mw.reset() moved to _show_result: it ran after every file and must not run off the main thread.
+    return _col.import_csv(request)
 
 
 class NameId(NamedTuple):
