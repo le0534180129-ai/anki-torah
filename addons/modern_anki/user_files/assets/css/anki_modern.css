@@ -1,0 +1,187 @@
+body {
+  /* background-color: #f2f3f4 !important; */
+  background-color:var(--bs-body-bg) !important;
+  margin: 0;
+  font-family: var(--bs-body-font-family);
+  font-size: var(--bs-body-font-size);
+  font-weight: var(--bs-body-font-weight);
+  line-height: var(--bs-body-line-height);
+  color: var(--bs-body-color);
+  text-align: var(--bs-body-text-align);
+  /* background-color: var(--bs-body-bg); */
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anki-navbar{
+   font-family: var(--bs-body-font-family);
+  font-size: var(--bs-body-font-size);
+  font-weight: var(--bs-body-font-weight);
+  line-height: var(--bs-body-line-height);
+  color: var(--bs-body-color);
+  text-align: var(--bs-body-text-align);
+}
+
+
+nav {
+  top: -50px;
+}
+nav:hover {
+  top: 0px;
+}
+.nav-item {
+  cursor: pointer;
+}
+
+.full {
+  width: 96%;
+  margin-left: 2%;
+  margin-right: 2%;
+  margin-bottom: 2%;
+}
+
+.align-hetmap-center {
+  text-align: center;
+}
+.searchcards {
+  /* position: absolute; */
+  margin-left: 10px;
+  /* left: 0; */
+}
+
+/* tooltips */
+
+
+/* progress and bar */
+
+
+.tooltip_bar {
+  position: relative;
+  /* display: inline-block; */
+}
+/* Tooltip text */
+.tooltip_bar .tooltiptext {
+ pointer-events: none;
+  visibility: hidden;
+  width: 120px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  /* padding: 5px 0; */
+  border-radius: 6px;
+
+  /* Position the tooltip text */
+  position: absolute;
+  z-index: 1050;
+
+  /* Fade in tooltip */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Tooltip arrow */
+
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltip_bar:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+  z-index: 1051;
+
+}
+.tooltip-top {
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    font-size: 16px;
+}
+
+.tooltip-top::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+.tooltip-bottom {
+    top: 135%;
+    left: 50%;
+    margin-left: -60px;
+    font-size: 16px;
+    padding: 5px;
+}
+
+.tooltip-bottom::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #555 transparent;
+}
+
+.tooltip-right{
+    right: 0;
+}
+.progress-bar, .progress{
+  overflow: visible !important;
+  white-space: unset;
+  cursor: pointer;
+  min-width: fit-content;
+}
+
+
+/* pai */
+#tooltip {
+  position: absolute;
+  width: 200px;
+  height: auto;
+  padding: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  border-radius: 10px;
+  -webkit-box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+  -mox-box-shadow: 4px 4px 4px 10px rgba(0, 0, 0, 0.4);
+  box-shadow: 4px 4px 10px rbga(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+#tooltip::after {
+  border: none;
+}
+#tooltip.hidden {
+  opacity: 0;
+  /* display: none; */
+}
+#tooltip p {
+  margin: 0;
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.ch-tooltip {
+    color: rgb(240, 240, 240);
+    animation: 0.5s ease 0s normal forwards 1 fadein;
+    -webkit-animation: 0.5s ease 0s normal forwards 1 fadein;
+}
+.ch-tooltip {
+    padding: 10px;
+    background: #222;
+    color: #bbb;
+    font-size: 12px;
+    line-height: 1.4;
+    width: 140px;
+    position: absolute;
+    z-index: 99999;
+    text-align: center;
+    border-radius: 2px;
+    box-shadow: 2px 2px 2px rgb(0 0 0 / 20%);
+    display: none;
+    box-sizing: border-box;
+}

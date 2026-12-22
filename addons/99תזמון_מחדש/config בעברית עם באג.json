@@ -1,0 +1,94 @@
+{
+    "access_dialog_from_reviewer": "c",
+    "add_entry_to_context_menu": true,
+    "add_num_area_to_dialog": false,
+    "default accept is ivl and due": true,
+    "focus_lineedit": "r",
+    "one_more_day": "f",
+    "one_less_day": "d",
+    "quick_buttons__left__change_due_and_interval": [
+        {
+            "key": "ש",
+            "label": "שבוע אחד (מקש קיצור- ש)",
+            "ivl": 7
+        },
+        {
+            "key": "ח",
+            "label": "חודש אחד (מקש קיצור- ח)",
+            "ivl": 30
+        },
+        {
+            "key": "נ",
+            "label": "שנה אחת (מקש קיצור- נ)",
+            "ivl": 365
+        }
+    ],
+    "quick_buttons__right__change_due_only": [
+        {
+            "key": "ב",
+            "label": "שבוע אחד (מקש קיצור- ב)",
+            "ivl": 7
+        },
+        {
+            "key": "ו",
+            "label": "חודש אחד (מקש קיצור- ו)",
+            "ivl": 30
+        },
+        {
+            "key": "ה",
+            "label": "שנה אחת (מקש קיצור- ה)",
+            "ivl": 365
+        }
+    ],
+    "relearn_key": "a",
+    "secondary_accept_1": "e",
+    "secondary_accept_2": "space",
+    "show_tooltip": true
+}
+{
+    "access_dialog_from_reviewer": "c",
+    "add_entry_to_context_menu": true,
+    "add_num_area_to_dialog": false,
+    "default accept is ivl and due": true,
+    "focus_lineedit": "r",
+    "one_more_day": "f",
+    "one_less_day": "d",
+    "quick_buttons__left__change_due_and_interval": [
+        {
+            "key": "ש",
+            "label": "שבוע אחד (מקש קיצור- ש)",
+            "ivl": 7
+        },
+        {
+            "key": "ח",
+            "label": "חודש אחד (מקש קיצור- ח)",
+            "ivl": 30
+        },
+        {
+            "key": "נ",
+            "label": "שנה אחת (מקש קיצור- נ)",
+            "ivl": 365
+        }
+    ],
+    "quick_buttons__right__change_due_only": [
+        {
+            "key": "ב",
+            "label": "שבוע אחד (מקש קיצור- ב)",
+            "ivl": 7
+        },
+        {
+            "key": "ו",
+            "label": "חודש אחד (מקש קיצור- ו)",
+            "ivl": 30
+        },
+        {
+            "key": "ה",
+            "label": "שנה אחת (מקש קיצור- ה)",
+            "ivl": 365
+        }
+    ],
+    "relearn_key": "a",
+    "secondary_accept_1": "e",
+    "secondary_accept_2": "space",
+    "show_tooltip": true
+}
