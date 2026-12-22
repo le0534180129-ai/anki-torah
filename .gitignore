@@ -1,0 +1,10 @@
+# build output
+_site/
+
+# python
+__pycache__/
+*.pyc
+
+# add-on runtime files
+addons/**/user_files/errors.log*
+addons/**/meta.json.bak
