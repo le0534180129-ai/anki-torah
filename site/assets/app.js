@@ -336,6 +336,8 @@
     else app.classList.toggle("no-sidebar");
     $("#btn-files").classList.toggle("active");
   });
+  // phone: a tap on the page closes the file drawer
+  $(".main").addEventListener("click", () => app.classList.remove("mobile-sidebar"));
   $("#btn-outline").addEventListener("click", () => { app.classList.toggle("no-outline"); store.set("outline", app.classList.contains("no-outline") ? "0" : "1"); });
   if (store.get("outline") === "0") app.classList.add("no-outline");
   $("#btn-theme").addEventListener("click", () => {

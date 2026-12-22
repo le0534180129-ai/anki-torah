@@ -90,6 +90,10 @@ a { color: var(--accent); }
 .app.no-outline { grid-template-columns: var(--ribbon-w) var(--sidebar-w) minmax(0, 1fr) 0; }
 .app.no-sidebar.no-outline { grid-template-columns: var(--ribbon-w) 0 minmax(0, 1fr) 0; }
 .app.no-sidebar .sidebar, .app.no-outline .outline { display: none; }
+/* fixed columns, so hiding a pane never moves the page into the pane's empty column */
+.app > .sidebar { grid-column: 2; grid-row: 1; }
+.app > .main { grid-column: 3; grid-row: 1; }
+.app > .outline { grid-column: 4; grid-row: 1; }
 
 /* ---------- ribbon ---------- */
 .ribbon {
@@ -335,6 +339,16 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--border-stro
   }
   .doc { padding: 20px 16px 100px; }
   .crumbs { padding: 8px 16px; }
+  #btn-outline { display: none; }                       /* no outline pane on small screens */
+  .prop { grid-template-columns: 78px minmax(0, 1fr); }
+  .statusbar { gap: 12px; padding: 0 10px; white-space: nowrap; overflow: hidden; }
+  .statusbar span:nth-child(n + 3) { display: none; }   /* the file path does not fit */
+}
+/* touch screens: finger-sized rows */
+@media (pointer: coarse) {
+  .node { min-height: 36px; }
+  .ft-hit, .folder-list li button { min-height: 40px; }
+  .switcher .hint { display: none; }                    /* keyboard hints */
 }
 
 /* ---------- cloze (fill in the blank) ---------- */
